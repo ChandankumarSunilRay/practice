@@ -2,16 +2,34 @@ import { useState, useEffect } from "react"
 
 
 function App() {
-  // handle the input
-  const [input, setInput] = useState("")
 
-  // fetch the todo if there is already present.
-  const [todo, setTodo] = useState(() => {
+
+  const [input, setInput] = useState("") // handle the input
+
+  const [todo, setTodo] = useState(() => { //fetch the todo if there is already present.
     const savedTodo = localStorage.getItem("todo")
     return savedTodo ? JSON.parse(savedTodo) : [];
   })
 
-  const submitHandlar = function (e) {
+  const [getEditId, setEditId] = useState(null)
+  const [storeEdit, setStoreEdit] = useState("")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  const submitHandlar = function (e) { // form submit handlar :
     e.preventDefault()
     console.log(input);
 
@@ -27,25 +45,42 @@ function App() {
 
   }
 
-  const deleteTodo = (id) => {
+
+  const deleteTodo = (id) => {   // Delete form list :
     setTodo((prev) => prev.filter((item) => item.id !== id))
 
   }
 
-  const editTodo = (id) => {
-    // first aspect what is comming from client
-    // store those in container
-    // if valid input came update todo array
-    const newText = prompt("Enter updated task");
+  // const [getEditId,setEditId] = useState(null)
 
-    if (!newText?.trim()) return;
+  // const editTodo = (id) => {   // editing todo
+  //   // first aspect what is comming from client
+  //   // store those in container
+  //   // if valid input came update todo array
+  //   const newText = prompt("Enter updated task");
 
-    setTodo((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, text: newText } : item
-      )
-    );
-  };
+  //   if (!newText?.trim()) return;
+
+  //   setTodo((prev) =>
+  //     prev.map((item) =>
+  //       item.id === id ? { ...item, text: newText } : item
+  //     )
+  //   );
+  // };
+
+  // Edit todo list
+  const editTodo = function (id) {
+    setEditId(id) // set value to editTodo
+    console.log(id)
+
+  }
+
+  const updateValue = function (e) {
+    setStoreEdit(e)
+    setTodo((prev)=>prev.map(item => item.id === getEditId ? {...item,text:e}: item))
+    console.log(e);
+  }
+
 
   useEffect(() => {
     localStorage.setItem("todo", JSON.stringify(todo))
@@ -55,10 +90,7 @@ function App() {
   return (
     <>
       <div className="bg-gray-200 min-h-screen">
-        <h1 className="text-center bg-blue-800 text-white p-3 text-2xl">
-          My Todo App
-        </h1>
-
+        <h1 className="text-center bg-blue-800 text-white p-3 text-2xl">My Todo App</h1>
         <form className="mt-9" onSubmit={submitHandlar}>
           <div className="flex justify-center gap-4">
             <input
@@ -78,7 +110,6 @@ function App() {
             </button>
 
           </div>
-
         </form>
 
         {/* Display todo list */}
@@ -87,12 +118,17 @@ function App() {
             <div
               className="flex items-center gap-4 border bg-white p-3 w-96"
               key={item.id}>
-              <span className="flex-1">{item.text}</span>
+              {item.id == getEditId ? <input className="flex-1" defaultValue={item.text} onChange={(e) => updateValue(e.target.value)} /> : <span className="flex-1">{item.text}</span>}
               <button
-                className="bg-blue-500 text-white p-2"
-                onClick={() => editTodo(item.id)}>
+                className="bg-blue-500 text-white p-2 cursor-pointer"
+                onChange={(e) => updateValue(e.target.value)}
+                onClick={() => editTodo(item.id)}
+
+              >
                 Edit
               </button>
+
+
               <button
                 className="bg-red-500 text-white p-2"
                 onClick={() => deleteTodo(item.id)}>
@@ -100,9 +136,7 @@ function App() {
               </button>
             </div>
           ))}
-
         </div>
-
       </div>
     </>
   )
