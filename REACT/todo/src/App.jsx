@@ -14,17 +14,7 @@ function App() {
   const [getEditId, setEditId] = useState(null)
   const [storeEdit, setStoreEdit] = useState("")
 
-
-
-
-
-
-
-
-
-
-
-
+  // ---------------------------------------------------------------------------------------
 
 
 
@@ -77,7 +67,7 @@ function App() {
 
   const updateValue = function (e) {
     setStoreEdit(e)
-    setTodo((prev)=>prev.map(item => item.id === getEditId ? {...item,text:e}: item))
+    setTodo((prev) => prev.map(item => item.id === getEditId ? { ...item, text: e } : item))
     console.log(e);
   }
 
@@ -90,7 +80,8 @@ function App() {
   return (
     <>
       <div className="bg-gray-200 min-h-screen">
-        <h1 className="text-center bg-blue-800 text-white p-3 text-2xl">My Todo App</h1>
+        <h1 className="text-center bg-blue-800 text-white p-3 text-2xl"
+        >My Todo App</h1>
         <form className="mt-9" onSubmit={submitHandlar}>
           <div className="flex justify-center gap-4">
             <input
@@ -118,7 +109,20 @@ function App() {
             <div
               className="flex items-center gap-4 border bg-white p-3 w-96"
               key={item.id}>
-              {item.id == getEditId ? <input className="flex-1" defaultValue={item.text} onChange={(e) => updateValue(e.target.value)} /> : <span className="flex-1">{item.text}</span>}
+              {item.id == getEditId ? (
+                <input autoFocus
+                  onBlur={() => setEditId(null)}
+                  className="flex-1 p-1"
+                  defaultValue={item.text}
+                  nChange={(e) => updateValue(e.target.value)}
+
+                />)
+                : (
+                  <span
+                    onClick={() => editTodo(item.id)}
+                    className="flex-1"
+
+                  >{item.text}</span>)}
               <button
                 className="bg-blue-500 text-white p-2 cursor-pointer"
                 onChange={(e) => updateValue(e.target.value)}
